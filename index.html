@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة كروت الحظ</title>
+    <!-- تم تصحيح المسار بدون مجلد assets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="background"></div>
+
+<header>
+    <h1 class="title">
+        <img src="images/lion.png" class="lionHead" alt="أسد">
+        لعبة كروت الحظ
+    </h1>
+    <div id="subTitle">اختر كارتين واكشف عن الجوائز!</div>
+</header>
+
+<main>
+    <div id="gameBoard"></div>
+</main>
+
+<div id="controls">
+    <button id="restartBtn">إعادة اللعب</button>
+    <button id="shuffleBtn">خلط الكروت</button>
+    <button id="soundBtn">🔊 الصوت</button>
+</div>
+
+<!-- كارت النتيجة -->
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">🎉 مبروك!</h2>
+        <p id="modalMessage">لقد فزت بالجائزة!</p>
+        <button id="closeModalBtn">استمرار</button>
+    </div>
+</div>
+
+<!-- الأصوات -->
+<audio id="clickSound" src="sounds/click.mp3" preload="auto"></audio>
+<audio id="winSound" src="sounds/win.mp3" preload="auto"></audio>
+<audio id="loseSound" src="sounds/lose.mp3" preload="auto"></audio>
+
+<!-- تم تصحيح المسار بدون مجلد assets -->
+<script src="script.js"></script>
+</body>
+</html>

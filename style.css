@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent; /* إلغاء أي لون أسود افتراضي خلف الصفحة */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    user-select: none;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('images/background.png') no-repeat center center fixed;
+    background-size: cover; /* لملء كامل الشاشة بالتساوي */
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    color: #ffd700;
+    z-index: 2;
+}
+
+.title {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.lionHead {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+#subTitle {
+    font-size: 0.8rem;
+    color: #fff;
+    margin-top: 2px;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    width: 100%;
+}
+
+#gameBoard {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+    height: 62vh !important;
+    width: auto !important;
+    aspect-ratio: 1 / 1 !important;
+}
+
+/* شبكة البطاقات */
+.card {
+    perspective: 1000px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.cardInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.card.open .cardInner {
+    transform: rotateY(180deg);
+}
+
+.cardFront, .cardBack {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* الوجه الأمامي وصور البطاقة */
+.cardFront {
+    background: #000;
+    border: 2px solid #ffd700;
+    box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.cardFront img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* مصغر رقم البطاقة لتفادي تغطية الصور */
+.cardNumber {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #ffd700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* خلفية الجوائز عند التقليب */
+.cardBack {
+    background: linear-gradient(135deg, #1a1a1a, #000);
+    border: 2px solid #ffd700;
+    transform: rotateY(180deg);
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 0.85rem;          /* تصغير حجم الخط الافتراضي ليناسب المربع */
+    text-align: center;
+    padding: 4px;                /* مسافة داخلية لكي لا يلتصق النص بالحواف */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;      /* السماح بتقسيم الكلمات الطويلة إن لزم الأمر */
+}
+
+/* تخصيص حجم نص الجوائز والكلمات الطويلة داخل البطاقة */
+.prize-text {
+    font-size: 0.8rem;           /* حجم مناسب جداً لمساحة المربع الصغيرة */
+    line-height: 1.2;
+}
+
+/* عناصر الأزرار */
+#controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+    z-index: 2;
+}
+
+#controls button {
+    background: linear-gradient(180deg, #ffd700, #b8860b);
+    border: 1px solid #ffe866;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #000;
+    cursor: pointer;
+}
+
+/* كارت الفوز/الخسارة المصمم */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #222, #000);
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    padding: 22px 28px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    max-width: 80%;
+    animation: popup 0.3s ease-out;
+}
+
+#modalTitle {
+    color: #ffd700;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+#modalMessage {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+#closeModalBtn {
+    background: linear-gradient(180deg, #ffd700, #b8860b);
+    border: none;
+    padding: 8px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+@keyframes popup {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
